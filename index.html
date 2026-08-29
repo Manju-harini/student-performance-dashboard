@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance Analytics</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                🎓
+                <span>EduAnalytics</span>
+            </div>
+
+            <nav>
+
+                <a href="#dashboard" class="active">
+                    📊 Dashboard
+                </a>
+
+                <a href="#students">
+                    👨‍🎓 Students
+                </a>
+
+                <a href="#analytics">
+                    📈 Analytics
+                </a>
+
+            </nav>
+
+            <button id="themeToggle" class="theme-btn">
+                🌙 Dark Mode
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Student Performance</h1>
+                    <p>Analyze academic performance and student data</p>
+                </div>
+
+                <button id="exportBtn" class="export-btn">
+                    📥 Export Data
+                </button>
+
+            </header>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="summary-grid" id="dashboard">
+
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍🎓</div>
+
+                    <div>
+                        <p>Total Students</p>
+                        <h2 id="totalStudents">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+
+                    <div>
+                        <p>Average Mark</p>
+                        <h2 id="averageMark">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+
+                    <div>
+                        <p>Pass Percentage</p>
+                        <h2 id="passPercentage">0%</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+
+                    <div>
+                        <p>Top Performer</p>
+                        <h2 id="topPerformer">-</h2>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ADD STUDENT -->
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>➕ Add Student</h2>
+                        <p>Enter student academic details</p>
+                    </div>
+
+                </div>
+
+
+                <form id="studentForm">
+
+                    <input type="hidden" id="studentId">
+
+
+                    <div class="form-grid">
+
+                        <div class="input-group">
+
+                            <label>Student Name</label>
+
+                            <input
+                                type="text"
+                                id="studentName"
+                                placeholder="Enter student name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Department</label>
+
+                            <select id="department" required>
+
+                                <option value="">
+                                    Select Department
+                                </option>
+
+                                <option value="AI & DS">
+                                    AI & DS
+                                </option>
+
+                                <option value="CSE">
+                                    CSE
+                                </option>
+
+                                <option value="ECE">
+                                    ECE
+                                </option>
+
+                                <option value="IT">
+                                    IT
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Maths Mark</label>
+
+                            <input
+                                type="number"
+                                id="maths"
+                                min="0"
+                                max="100"
+                                placeholder="0 - 100"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>DSA Mark</label>
+
+                            <input
+                                type="number"
+                                id="dsa"
+                                min="0"
+                                max="100"
+                                placeholder="0 - 100"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>DBMS Mark</label>
+
+                            <input
+                                type="number"
+                                id="dbms"
+                                min="0"
+                                max="100"
+                                placeholder="0 - 100"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>AI Mark</label>
+
+                            <input
+                                type="number"
+                                id="ai"
+                                min="0"
+                                max="100"
+                                placeholder="0 - 100"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="primary-btn">
+                            Save Student
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelEdit"
+                            class="secondary-btn"
+                            hidden
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- STUDENT TABLE -->
+            <section class="panel" id="students">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>👨‍🎓 Student Records</h2>
+                        <p>Manage and analyze student performance</p>
+                    </div>
+
+                </div>
+
+
+                <!-- FILTERS -->
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="🔍 Search student..."
+                    >
+
+
+                    <select id="departmentFilter">
+
+                        <option value="All">
+                            All Departments
+                        </option>
+
+                        <option value="AI & DS">
+                            AI & DS
+                        </option>
+
+                        <option value="CSE">
+                            CSE
+                        </option>
+
+                        <option value="ECE">
+                            ECE
+                        </option>
+
+                        <option value="IT">
+                            IT
+                        </option>
+
+                    </select>
+
+
+                    <select id="sortMarks">
+
+                        <option value="none">
+                            Sort by Marks
+                        </option>
+
+                        <option value="high">
+                            Highest First
+                        </option>
+
+                        <option value="low">
+                            Lowest First
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Name</th>
+
+                                <th>Department</th>
+
+                                <th>Average</th>
+
+                                <th>Grade</th>
+
+                                <th>Status</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="studentTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <p id="emptyMessage" class="empty-message">
+                    No students found.
+                </p>
+
+            </section>
+
+
+            <!-- ANALYTICS -->
+            <section class="panel" id="analytics">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>📈 Performance Analytics</h2>
+                        <p>Subject-wise average performance</p>
+                    </div>
+
+                </div>
+
+
+                <div class="analytics-grid">
+
+                    <div class="subject-card">
+
+                        <div class="subject-top">
+
+                            <span>📐 Maths</span>
+
+                            <strong id="mathsAverage">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div
+                                id="mathsBar"
+                                class="progress-bar"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="subject-card">
+
+                        <div class="subject-top">
+
+                            <span>💻 DSA</span>
+
+                            <strong id="dsaAverage">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div
+                                id="dsaBar"
+                                class="progress-bar"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="subject-card">
+
+                        <div class="subject-top">
+
+                            <span>🗄️ DBMS</span>
+
+                            <strong id="dbmsAverage">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div
+                                id="dbmsBar"
+                                class="progress-bar"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="subject-card">
+
+                        <div class="subject-top">
+
+                            <span>🤖 AI</span>
+
+                            <strong id="aiAverage">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div
+                                id="aiBar"
+                                class="progress-bar"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+
+                <p>
+                    © 2026 EduAnalytics | Student Performance Dashboard
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
